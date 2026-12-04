@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+option go_package = "./generate";
+
+service Auth {
+    rpc ValidToken (AuthRequest) returns (AuthResponse) {} 
+}
+
+service Orders {
+    rpc GetOrder(OrderRequest) returns (OrdersResponse){}
+}
+
+message AuthRequest {
+    string token = 1;
+}
+
+message AuthResponse {
+    int32 id = 1;
+    string name = 2;
+}
+
+message OrderRequest {
+    int32 id = 1;
+}
+
+message OrdersResponse {
+    string status = 1;
+}
